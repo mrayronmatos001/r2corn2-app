@@ -3,4 +3,15 @@
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
-pubspec.lock
+
+# Configuração local com as chaves do Supabase (use env.example.json como modelo)
+env.json
+
+# Logs
+*.log
+log.txt
+
+# IDE
+.idea/
+*.iml
+.vscode/
