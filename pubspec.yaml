@@ -1,0 +1,28 @@
+name: estufa_r2_corn2
+description: App da mini estufa inteligente R2-CORN2 (unidade 001), em MVVM.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  webview_flutter: ^4.9.0
+  flutter_svg: ^2.0.10+1
+  google_fonts: ^6.2.1
+  shared_preferences: ^2.5.6
+  speech_to_text: ^7.5.0
+  supabase_flutter: ^2.18.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/scene/scene.html
