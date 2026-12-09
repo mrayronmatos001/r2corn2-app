@@ -11,6 +11,7 @@ class SensorReading {
     required this.soilMoisture,
     required this.light,
     required this.waterLevel,
+    this.batteryLevel,
   });
 
   /// Temperatura do ar, em °C (sensor DHT22).
@@ -28,12 +29,17 @@ class SensorReading {
   /// Nível de água do reservatório, em %.
   final double waterLevel;
 
+  /// Carga das baterias 18650, em % (coluna `nivelBateria`). Nulo enquanto
+  /// o Arduino ainda não enviou nenhum valor.
+  final double? batteryLevel;
+
   SensorReading copyWith({
     double? temperature,
     double? humidity,
     double? soilMoisture,
     double? light,
     double? waterLevel,
+    double? batteryLevel,
   }) {
     return SensorReading(
       temperature: temperature ?? this.temperature,
@@ -41,6 +47,7 @@ class SensorReading {
       soilMoisture: soilMoisture ?? this.soilMoisture,
       light: light ?? this.light,
       waterLevel: waterLevel ?? this.waterLevel,
+      batteryLevel: batteryLevel ?? this.batteryLevel,
     );
   }
 }

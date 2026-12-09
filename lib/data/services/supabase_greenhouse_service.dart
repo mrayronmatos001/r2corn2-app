@@ -104,16 +104,14 @@ class SupabaseGreenhouseService extends GreenhouseService {
   SensorReading get currentReading => _reading;
 
   // ----- nomes das colunas (único lugar a ajustar se mudarem) -----
-  static String _col(String camel) {
-    if (!SupabaseConfig.snakeCase) return camel;
-    return camel.replaceAllMapped(RegExp(r'[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
-  }
+  static String _col(String camel) => SupabaseConfig.column(camel);
 
   static final _cTemp = _col('temperaturaAtual');
   static final _cHum = _col('umidadeArAtual');
   static final _cSoil = _col('umidadeSoloAtual');
   static final _cLight = _col('luminosidadeAtual');
   static final _cLevel = _col('nivelReservatorio');
+  static final _cBattery = _col('nivelBateria');
 
   Future<void> _start() async {
     await _fetch();
@@ -194,6 +192,7 @@ class SupabaseGreenhouseService extends GreenhouseService {
       soilMoisture: _num(row, _cSoil),
       light: _num(row, _cLight),
       waterLevel: _num(row, _cLevel),
+      batteryLevel: _num(row, _cBattery),
     );
     if (!_controller.isClosed) _controller.add(_reading);
   }

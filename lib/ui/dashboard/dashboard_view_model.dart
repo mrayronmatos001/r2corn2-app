@@ -152,7 +152,10 @@ class DashboardViewModel extends ChangeNotifier {
   // ----- Sensores -----
   static String _comma(double v, int d) => v.toStringAsFixed(d).replaceAll('.', ',');
 
-  /// As seis bolhas do Painel (mesma ordem da web).
+  /// Abaixo disso a bolha da bateria fica vermelha.
+  static const double batteryWarn = 20;
+
+  /// As bolhas do Painel (mesma ordem da web) + a da bateria.
   List<BubbleData> get bubbles {
     final r = _reading;
     final rate = _state.ecoMode ? 30 : 5;
@@ -176,6 +179,10 @@ class DashboardViewModel extends ChangeNotifier {
       BubbleData(
           icon: 'cpu', label: 'Envio', value: rate.toString(), unit: 's',
           percent: p(rate / 30 * 100), warn: false),
+      // Coluna `nivelBateria`; "--" enquanto o Arduino não enviar valor.
+      BubbleData(
+          icon: 'battery', label: 'Bateria', value: r.batteryLevel?.round().toString() ?? '--', unit: '%',
+          percent: p(r.batteryLevel ?? 0), warn: r.batteryLevel != null && r.batteryLevel! < batteryWarn, part: 'baterias'),
     ];
   }
 

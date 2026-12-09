@@ -20,4 +20,10 @@ class SupabaseConfig {
   /// Se seu amigo criar as colunas em snake_case (ex.: `angulo_janela`),
   /// troque para `true`: a conversão é feita em um só lugar.
   static const snakeCase = false;
+
+  /// Nome real da coluna no banco a partir do nome em camelCase usado no app.
+  static String column(String camel) {
+    if (!snakeCase) return camel;
+    return camel.replaceAllMapped(RegExp(r'[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
+  }
 }

@@ -386,7 +386,7 @@ class _SensorPill extends StatelessWidget {
 // Bolhas do Painel
 // ---------------------------------------------------------------------------
 
-/// Grade 3 x 2 de bolhas de vidro com anel de progresso, flutuando de leve.
+/// Grade de bolhas (3 x 2, ou 4 + 3 com a bateria) de vidro com anel de progresso, flutuando de leve.
 class BubblesView extends StatefulWidget {
   const BubblesView({super.key, required this.bubbles, required this.onTap, required this.morph});
   final List<BubbleData> bubbles;
@@ -421,27 +421,28 @@ class _BubblesViewState extends State<BubblesView> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, c) {
-      const cols = 3;
+      final n = widget.bubbles.length;
+      final cols = n > 6 ? (n / 2).ceil() : 3;
       const gapX = 8.0;
       final cell = math.max(0.0, (c.maxWidth - gapX * (cols - 1)) / cols);
       final size = math.min(cell, 124.0);
       final rows = <Widget>[];
-      for (var r = 0; r < 2; r++) {
-        rows.add(Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          for (var i = 0; i < cols; i++)
-            SizedBox(
-              width: cell,
-              child: Center(child: _bubble(widget.bubbles[r * cols + i], r * cols + i, size)),
-            ),
+      for (var start = 0; start < n; start += cols) {
+        final end = math.min(start + cols, n);
+        if (start > 0) rows.add(const SizedBox(height: 10));
+        rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (var i = start; i < end; i++) ...[
+            if (i > start) const SizedBox(width: gapX),
+            SizedBox(width: cell, child: Center(child: _bubble(widget.bubbles[i], i, size))),
+          ],
         ]));
-        if (r == 0) rows.add(const SizedBox(height: 10));
       }
       return Column(mainAxisSize: MainAxisSize.min, children: rows);
     });
   }
 
   /// Cada bolha avisa a transição de aba onde está (as 5 primeiras voam para o
-  /// topo; a sexta, "Envio", só aparece suave).
+  /// topo; "Envio" e "Bateria" só aparecem suaves).
   Widget _bubble(BubbleData b, int index, double size) {
     return MorphTarget(
       morph: widget.morph,
@@ -457,7 +458,7 @@ class _BubblesViewState extends State<BubblesView> with SingleTickerProviderStat
       animation: _bob,
       builder: (context, child) {
         // Cada bolha começa em um ponto diferente do ciclo de 6 s (delays de -1 s a -5 s).
-        final t = (_bob.value + index / 6) % 1.0;
+        final t = (_bob.value + index / widget.bubbles.length) % 1.0;
         final dy = -4 * math.sin(t * math.pi); // 0 -> -4 -> 0, como o keyframe `bob`
         return Transform.translate(offset: Offset(0, dy), child: child);
       },

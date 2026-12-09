@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import '../../config/supabase_config.dart';
 import '../../data/repositories/greenhouse_repository.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../data/services/local_storage.dart';
@@ -383,7 +384,8 @@ class ShellViewModel extends ChangeNotifier {
   }
 
   /// A linha da tabela `estufa` como o app a lê e escreve (mesmos nomes de campos da web).
-  String get supabaseJson {
+  /// Colunas da linha da tabela `estufa` (nome real da coluna -> valor).
+  Map<String, Object> get supabaseRow {
     final s = _greenhouse.state;
     final r = _greenhouse.latestReading;
     final p = _profiles.current;
@@ -408,8 +410,9 @@ class ShellViewModel extends ChangeNotifier {
       'luminosidadeAtual': r.light.round(),
       'reservatorioBaixo': r.waterLevel < AutomationUseCase.reservoirWarn,
       'nivelReservatorio': r.waterLevel.round(),
+      'nivelBateria': r.batteryLevel?.round() ?? 'null',
     };
-    return const JsonEncoder.withIndent('  ').convert(doc);
+    return {for (final e in doc.entries) SupabaseConfig.column(e.key): e.value};
   }
 
   // ---------- avisos ----------
